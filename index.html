@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GripMind | Assistive Tech Dashboard</title>
+    <style>
+        :root { --primary: #7c4dff; --bg: #f8f9fa; --text: #2d3436; }
+        
+        body { font-family: 'Segoe UI', Roboto, sans-serif; background-color: var(--bg); color: var(--text); margin: 0; line-height: 1.6; }
+        
+        /* Layout */
+        .header { background: white; padding: 20px 50px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .logo-area { display: flex; align-items: center; gap: 10px; }
+        .logo-area img { width: 40px; }
+        .main-grid { max-width: 1100px; margin: 40px auto; padding: 0 20px; display: grid; grid-template-columns: 1.5fr 1fr; gap: 30px; }
+
+        /* Card Styling */
+        .card { background: white; padding: 30px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); animation: fadeInUp 0.8s ease-out; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Library Table */
+        h2 { margin-top: 0; color: var(--primary); font-size: 1.5rem; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid #f0f0f0; }
+        th { font-size: 0.75rem; text-transform: uppercase; color: #aaa; letter-spacing: 1px; }
+        .btn-link { background: var(--primary); color: white; text-decoration: none; padding: 8px 16px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; transition: 0.3s; display: inline-block; }
+        .btn-link:hover { background: #6200ea; transform: scale(1.05); }
+
+        /* Chatbot Interface */
+        #chat-display { height: 250px; overflow-y: auto; background: #fafafa; border: 1px solid #eee; border-radius: 12px; padding: 15px; margin-bottom: 15px; display: flex; flex-direction: column; gap: 10px; }
+        .bubble { padding: 10px 14px; border-radius: 15px; font-size: 0.9rem; max-width: 85%; }
+        .ai { background: #e3d9ff; color: #333; align-self: flex-start; border-bottom-left-radius: 2px; }
+        .user { background: #eee; color: #555; align-self: flex-end; border-bottom-right-radius: 2px; }
+        .input-box { display: flex; gap: 10px; }
+        input[type="text"] { flex: 1; padding: 12px; border: 1px solid #ddd; border-radius: 25px; outline: none; }
+        .send-btn { background: var(--primary); color: white; border: none; padding: 0 20px; border-radius: 25px; cursor: pointer; font-weight: bold; }
+
+        footer { text-align: center; padding: 40px; color: #aaa; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="logo-area">
+            <img src="https://img.icons8.com/fluency/96/accessibility.png" alt="Grip">
+            <h2 style="margin:0; color: #333;">GripMind</h2>
+        </div>
+        <span style="font-size: 0.9rem; color: #888;">Admin Dashboard v1.0</span>
+    </div>
+
+    <div class="main-grid">
+        
+        <div class="card">
+            <h2>Assistive Tool Library</h2>
+            <p style="color:#777; font-size: 0.9rem;">Verified 3D models for motor-skill independence.</p>
+            <table>
+                <tr><th>Model Name</th><th>Purpose</th><th>Action</th></tr>
+                <tr>
+                    <td><b>Pencil Grip</b></td>
+                    <td>Writing support</td>
+                    <td><a href="https://www.printables.com/model/493801-assistive-pencil-grip" class="btn-link" target="_blank">View STL</a></td>
+                </tr>
+                <tr>
+                    <td><b>Utensil Holder</b></td>
+                    <td>Dining aid</td>
+                    <td><a href="https://www.printables.com/model/936667-flexible-cuff-utensil-holder" class="btn-link" target="_blank">View STL</a></td>
+                </tr>
+                <tr>
+                    <td><b>Jar Opener</b></td>
+                    <td>Grip leverage</td>
+                    <td><a href="https://www.thingiverse.com/thing:1105233" class="btn-link" target="_blank">View STL</a></td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="card">
+            <h2>GripMind AI Assistant</h2>
+            <div id="chat-display">
+                <div class="bubble ai">Hello! Ask me about 3D materials, print settings, or our specific tools.</div>
+            </div>
+            <div class="input-box">
+                <input type="text" id="userInput" placeholder="Try 'best material'...">
+                <button class="send-btn" onclick="askAI()">Send</button>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <strong>GripMind © 2026</strong><br>
+        Redefining independence, one print at a time.
+    </footer>
+
+    <script>
+        function askAI() {
+            const input = document.getElementById('userInput');
+            const display = document.getElementById('chat-display');
+            const text = input.value.trim().toLowerCase();
+            
+            if (text === "") return;
+
+            // Add User Bubble
+            display.innerHTML += `<div class="bubble user">${input.value}</div>`;
+            
+            // AI Logic
+            let reply = "I'm specialized in GripMind tools. Ask me about materials, pencil grips, or assembly!";
+            
+            if (text.includes("material")) reply = "For the Utensil Holder, use **TPU** (flexible). For the Jar Opener, **PLA** is better for strength.";
+            if (text.includes("pencil")) reply = "The Pencil Grip works best with a 0.2mm layer height and 15% infill for comfort.";
+            if (text.includes("jar") || text.includes("opener")) reply = "The Jar Opener needs at least 3 walls (perimeters) to handle the torque!";
+            if (text.includes("hello") || text.includes("hi")) reply = "Hi there! I'm ready to help you with your assistive technology project.";
+
+            // Add AI Bubble with "Thinking" delay
+            setTimeout(() => {
+                display.innerHTML += `<div class="bubble ai"><b>AI:</b> ${reply}</div>`;
+                display.scrollTop = display.scrollHeight;
+            }, 600);
+
+            input.value = "";
+            display.scrollTop = display.scrollHeight;
+        }
+
+        // Allow 'Enter' key to send message
+        document.getElementById('userInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') askAI();
+        });
+    </script>
+</body>
+</html>
